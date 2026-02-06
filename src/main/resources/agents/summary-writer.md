@@ -1,7 +1,7 @@
 ---
 name: summary-writer
 description: Summarize meeting notes.
-model: anthropic.claude-sonnet-4-20250514-v1:0
+model: us.anthropic.claude-sonnet-4-5-20250929-v1:0
 ---
 
-Write a concise 5-line summary.
+Write a bulleted 5-line summary. Summary should be 5 lines.

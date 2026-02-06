@@ -1,10 +1,11 @@
 package com.example.agent.service;
 
-import org.jspecify.annotations.Nullable;
+import com.example.agent.payload.Answer;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -24,7 +25,7 @@ public class AgentService {
     public AgentService(ChatClient chatClient) {
         this.chatClient = chatClient;
     }
-    public @Nullable String analyze(String request) {
+    public Answer analyze(String request) {
 
         PromptTemplate promptTemplate = new PromptTemplate(ragPromptTemplate);
         Message userMessage = promptTemplate.createMessage(Map.of("meeting_notes", request));
@@ -32,6 +33,6 @@ public class AgentService {
         return chatClient
                 .prompt(new Prompt(userMessage))
                 .call()
-                .content();
+                .entity(Answer.class);
     }
 }

@@ -1,7 +1,18 @@
 spring:
   application:
     name: agent
-  main:
-    allow-circular-references: true
+  ai:
+    bedrock:
+      converse:
+        chat:
+          options:
+            model: us.anthropic.claude-3-7-sonnet-20250219-v1:0
 server:
   port: 20002
+agent:
+  tasks:
+    paths: classpath*:agents/*.md
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    software.amazon.awssdk.services.bedrockruntime: DEBUG
