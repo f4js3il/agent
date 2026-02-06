@@ -2,17 +2,13 @@ package com.example.agent.config;
 
 
 import org.springaicommunity.agent.tools.task.TaskToolCallbackProvider;
-import org.springaicommunity.agent.tools.task.subagent.claude.ClaudeSubagentReferences;
+import org.springaicommunity.agent.tools.task.subagent.SubagentReference;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
 
 import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -22,10 +18,17 @@ public class AiAgentConfig {
     @Bean
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder) throws IOException {
 
+        // Create SubagentReferences directly with classpath: URIs (uri, kind, metadata)
+        List<SubagentReference> subagentRefs = Arrays.asList(
+                new SubagentReference("classpath:agents/action-item-extractor.md", "CLAUDE", null),
+                new SubagentReference("classpath:agents/decision-extractor.md", "CLAUDE", null),
+                new SubagentReference("classpath:agents/summary-writer.md", "CLAUDE",null)
+        );
+
         var taskTools = TaskToolCallbackProvider.builder()
                 .chatClientBuilder("default", chatClientBuilder)
-                .subagentReferences(
-                        ClaudeSubagentReferences.fromRootDirectory("C:/SpringBoot/agent/agents"))
+//                        .defaultAdvisors(new MyLoggingAdvisor(0, "[TASK]")))
+                .subagentReferences(subagentRefs)
                 .build();
 
         return chatClientBuilder
