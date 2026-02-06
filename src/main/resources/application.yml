@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: agent
+  main:
+    allow-circular-references: true
+server:
+  port: 20002
