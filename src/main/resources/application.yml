@@ -6,12 +6,10 @@ spring:
       converse:
         chat:
           options:
-            model: us.anthropic.claude-3-7-sonnet-20250219-v1:0
+            model: us.anthropic.claude-sonnet-4-6
+            max-tokens: 56000
 server:
-  port: 20002
-agent:
-  tasks:
-    paths: classpath*:agents/*.md
+  port: 20003
 logging:
   level:
     org.springframework.ai: DEBUG
